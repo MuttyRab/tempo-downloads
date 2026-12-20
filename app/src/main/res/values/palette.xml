@@ -1,0 +1,23 @@
+<resources>
+    <color name="tempo_background">#F7F8FA</color>
+    <color name="tempo_text">#20242A</color>
+    <color name="tempo_secondary_text">#535D68</color>
+    <color name="tempo_surface">#FFFFFF</color>
+    <color name="tempo_control">#EAEDF1</color>
+    <color name="tempo_divider">#D6DBE2</color>
+    <color name="tempo_accent">#435C77</color>
+    <color name="tempo_selected">#E4EAF1</color>
+    <color name="tempo_primary">#405A75</color>
+    <color name="tempo_on_primary">#FFFFFF</color>
+
+    <color name="tempo_background_dark">#14171B</color>
+    <color name="tempo_text_dark">#F2F4F7</color>
+    <color name="tempo_secondary_text_dark">#BCC5D0</color>
+    <color name="tempo_surface_dark">#1B2026</color>
+    <color name="tempo_control_dark">#252D35</color>
+    <color name="tempo_divider_dark">#3D4855</color>
+    <color name="tempo_accent_dark">#B3CBE6</color>
+    <color name="tempo_selected_dark">#303E4F</color>
+    <color name="tempo_primary_dark">#466585</color>
+    <color name="tempo_on_primary_dark">#FFFFFF</color>
+</resources>

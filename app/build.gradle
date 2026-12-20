@@ -1,0 +1,41 @@
+plugins { id 'com.android.application' }
+def signingProps = new Properties()
+def signingFile = rootProject.file('signing/signing.properties')
+if (signingFile.exists()) signingFile.withInputStream { signingProps.load(it) }
+android {
+    namespace 'app.tempo.podcasts'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.tempo.podcasts'
+        minSdk 26
+        targetSdk 35
+        versionCode 74
+        versionName '1.5.42'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        resourceConfigurations += ['en']
+    }
+    signingConfigs { release { if (signingFile.exists()) { storeFile rootProject.file('signing/tempo.p12'); storePassword signingProps['storePassword']; keyAlias 'tempo'; keyPassword signingProps['storePassword'] } } }
+    buildTypes { release { signingConfig signingConfigs.release; minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro' } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    testOptions { unitTests.includeAndroidResources = true; unitTests.all { maxHeapSize = '384m'; forkEvery = 1; jvmArgs '-XX:ActiveProcessorCount=2'; ['http.proxyHost','http.proxyPort','https.proxyHost','https.proxyPort','http.nonProxyHosts','https.nonProxyHosts'].each { prop -> if (System.getProperty(prop)) systemProperty prop, System.getProperty(prop) }; systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2' } }
+    lint { abortOnError true; disable 'ObsoleteSdkInt', 'GradleDependency', 'NewerVersionAvailable' }
+    packaging { resources.excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE*', 'META-INF/NOTICE*'] }
+}
+dependencies {
+    implementation 'androidx.media3:media3-exoplayer:1.8.0'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.8.0'
+    implementation 'androidx.media3:media3-session:1.8.0'
+    implementation 'androidx.media3:media3-datasource-okhttp:1.8.0'
+    implementation 'androidx.work:work-runtime:2.10.1'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.2.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.15.1'
+    testImplementation 'androidx.test:core:1.6.1'
+    testImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test:rules:1.6.1'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test:core:1.6.1'
+    androidTestImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
+}

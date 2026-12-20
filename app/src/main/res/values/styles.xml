@@ -1,0 +1,57 @@
+<resources>
+    <style name="Theme.Tempo" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">@color/tempo_accent</item>
+        <item name="android:colorBackground">@color/tempo_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@color/tempo_background</item>
+        <item name="android:navigationBarColor">@color/tempo_background</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+        <item name="android:windowBackground">@color/tempo_background</item>
+        <item name="android:alertDialogTheme">@style/Tempo.Dialog</item>
+    </style>
+    <style name="Theme.Tempo.Dark" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">@color/tempo_accent_dark</item>
+        <item name="android:colorBackground">@color/tempo_background_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@color/tempo_background_dark</item>
+        <item name="android:navigationBarColor">@color/tempo_background_dark</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+        <item name="android:windowBackground">@color/tempo_background_dark</item>
+        <item name="android:alertDialogTheme">@style/Tempo.Dialog.Dark</item>
+    </style>
+    <style name="Tempo.Dialog" parent="android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">@color/tempo_accent</item>
+        <item name="android:colorBackground">@color/tempo_surface</item>
+        <item name="android:textColorPrimary">@color/tempo_text</item>
+        <item name="android:textColorSecondary">@color/tempo_secondary_text</item>
+        <item name="android:windowBackground">@drawable/dialog_surface</item>
+        <item name="android:windowMinWidthMajor">92%</item>
+        <item name="android:windowMinWidthMinor">92%</item>
+        <item name="android:windowElevation">8dp</item>
+        <item name="android:buttonBarButtonStyle">@style/Tempo.Dialog.Button</item>
+    </style>
+    <style name="Tempo.Dialog.Dark" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">@color/tempo_accent_dark</item>
+        <item name="android:colorBackground">@color/tempo_surface_dark</item>
+        <item name="android:textColorPrimary">@color/tempo_text_dark</item>
+        <item name="android:textColorSecondary">@color/tempo_secondary_text_dark</item>
+        <item name="android:windowBackground">@drawable/dialog_surface_dark</item>
+        <item name="android:windowMinWidthMajor">92%</item>
+        <item name="android:windowMinWidthMinor">92%</item>
+        <item name="android:windowElevation">8dp</item>
+        <item name="android:buttonBarButtonStyle">@style/Tempo.Dialog.Button</item>
+    </style>
+    <style name="Tempo.Dialog.Button" parent="android:style/Widget.Material.Button.Borderless">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+    <string name="app_name">Tempo</string>
+    <string name="downloads_channel">Offline episodes</string>
+    <string name="downloads_description">Preparing podcasts for uninterrupted listening</string>
+</resources>

@@ -1,0 +1,99 @@
+base/tempo stable start=2400 stalls=0 total=0 afterRestore=-1 bytes=600000
+bursty start=1200 stalls=0 total=0 afterRestore=-1 bytes=563200
+outage start=2400 stalls=1 total=9600 afterRestore=4000 bytes=600000
+uneven start=1200 stalls=2 total=11600 afterRestore=-1 bytes=600000
+below start=3600 stalls=2 total=11640 afterRestore=-1 bytes=512720
+earlyGap start=2400 stalls=1 total=4850 afterRestore=-1 bytes=600000
+
+tempo stable start=2400 stalls=0 total=0 afterRestore=-1 bytes=600000
+bursty start=1200 stalls=0 total=0 afterRestore=-1 bytes=563200
+outage start=2400 stalls=1 total=9600 afterRestore=4000 bytes=600000
+uneven start=1200 stalls=1 total=13600 afterRestore=-1 bytes=600000
+below start=9600 stalls=1 total=9420 afterRestore=-1 bytes=538560
+earlyGap start=2400 stalls=1 total=4850 afterRestore=-1 bytes=600000
+
+baseline
+OK (1 test)
+12-20 18:06:26.266  2396  2396 I TempoBench: steady ready=36578 audio=42674 firstRequest=16068 stalls=0 total=0 afterRestore=-1 bytes=678000 requests=1 position=6022 speed=1.0 cpuMs=42203 pssKiB=73968 buffered=57808
+12-20 18:06:39.830  2396  2396 I TempoBench: steady seekAudio=12505 seekToProgress=13563 offset=4803136 pos=601143
+12-20 18:07:23.492  2396  2396 I TempoBench: bursty ready=12003 audio=13048 firstRequest=2454 stalls=0 total=0 afterRestore=-1 bytes=281600 requests=1 position=6022 speed=1.0 cpuMs=18363 pssKiB=80358 buffered=35160
+12-20 18:07:41.320  2396  2396 I TempoBench: bursty seekAudio=15011 seekToProgress=17826 offset=4803136 pos=601396
+12-20 18:08:19.783  2396  2396 I TempoBench: outage ready=9687 audio=15543 firstRequest=1458 stalls=0 total=0 afterRestore=-1 bytes=162000 requests=1 position=6022 speed=1.0 cpuMs=11876 pssKiB=88117 buffered=20218
+12-20 18:08:33.782  2396  2396 I TempoBench: outage seekAudio=12746 seekToProgress=13976 offset=4803136 pos=601065
+12-20 18:09:24.170  2396  2396 I TempoBench: steady2 ready=13462 audio=14947 firstRequest=2050 stalls=0 total=0 afterRestore=-1 bytes=338000 requests=1 position=6048 speed=1.0 cpuMs=19792 pssKiB=79047 buffered=41952
+12-20 18:09:32.252  2396  2396 I TempoBench: steady2 seekAudio=7584 seekToProgress=8039 offset=4803136 pos=601039
+OK (1 test)
+12-20 18:48:19.881 10232 10232 I TempoBench: steady ready=18783 audio=22478 firstRequest=8430 stalls=0 total=0 afterRestore=-1 bytes=390000 requests=1 position=6022 speed=1.0 cpuMs=28270 pssKiB=84037 buffered=48718
+12-20 18:48:26.749 10232 10232 I TempoBench: steady seekAudio=6767 seekToProgress=6295 offset=4803136 pos=601039
+12-20 18:49:03.506 10232 10232 I TempoBench: bursty ready=10544 audio=11964 firstRequest=951 stalls=0 total=0 afterRestore=-1 bytes=255200 requests=1 position=6074 speed=1.0 cpuMs=15377 pssKiB=85045 buffered=31738
+12-20 18:49:15.727 10232 10232 I TempoBench: bursty seekAudio=11670 seekToProgress=11536 offset=4803136 pos=601352
+12-20 18:49:49.086 10232 10232 I TempoBench: outage ready=8016 audio=9066 firstRequest=1208 stalls=0 total=0 afterRestore=-1 bytes=124000 requests=1 position=6022 speed=1.0 cpuMs=13353 pssKiB=76010 buffered=15464
+12-20 18:49:56.045 10232 10232 I TempoBench: outage seekAudio=6805 seekToProgress=6505 offset=4803136 pos=601195
+12-20 18:50:32.157 10232 10232 I TempoBench: steady2 ready=11416 audio=12039 firstRequest=1772 stalls=0 total=0 afterRestore=-1 bytes=252000 requests=1 position=6022 speed=1.0 cpuMs=14515 pssKiB=85803 buffered=31216
+12-20 18:50:40.103 10232 10232 I TempoBench: steady2 seekAudio=7636 seekToProgress=7395 offset=4803136 pos=601587
+candidate
+OK (1 test)
+12-20 18:18:27.555  5114  5114 I TempoBench: steady ready=21177 audio=27052 firstRequest=4877 stalls=0 total=0 afterRestore=-1 bytes=518000 requests=1 position=6074 speed=1.0 cpuMs=33586 pssKiB=42954 buffered=64470
+12-20 18:18:37.362  5114  5114 I TempoBench: steady seekAudio=9110 seekToProgress=9800 offset=4803136 pos=600904
+12-20 18:19:18.143  5114  5114 I TempoBench: bursty ready=12089 audio=12773 firstRequest=1608 stalls=0 total=0 afterRestore=-1 bytes=268400 requests=1 position=6126 speed=1.0 cpuMs=15451 pssKiB=84950 buffered=33515
+12-20 18:19:28.389  5114  5114 I TempoBench: bursty seekAudio=9448 seekToProgress=10232 offset=4803136 pos=600986
+12-20 18:20:08.646  5114  5114 I TempoBench: outage ready=10888 audio=12195 firstRequest=1410 stalls=0 total=0 afterRestore=-1 bytes=186000 requests=1 position=6100 speed=1.0 cpuMs=17989 pssKiB=88026 buffered=23013
+12-20 18:20:16.851  5114  5114 I TempoBench: outage seekAudio=8082 seekToProgress=8189 offset=4803136 pos=600882
+12-20 18:21:01.210  5114  5114 I TempoBench: steady2 ready=15125 audio=15408 firstRequest=2995 stalls=0 total=0 afterRestore=-1 bytes=278000 requests=1 position=6022 speed=1.0 cpuMs=16471 pssKiB=86607 buffered=34612
+12-20 18:21:08.307  5114  5114 I TempoBench: steady2 seekAudio=-1 seekToProgress=7021 offset=4803136 pos=600733
+OK (1 test)
+12-20 18:42:15.363  9267  9267 I TempoBench: steady ready=18207 audio=24471 firstRequest=3198 stalls=0 total=0 afterRestore=-1 bytes=490000 requests=1 position=6022 speed=1.0 cpuMs=31487 pssKiB=84272 buffered=61022
+12-20 18:42:24.857  9267  9267 I TempoBench: steady seekAudio=8632 seekToProgress=6883 offset=4803136 pos=600988
+12-20 18:43:06.134  9267  9267 I TempoBench: bursty ready=8994 audio=10800 firstRequest=1977 stalls=0 total=0 afterRestore=-1 bytes=281600 requests=1 position=6022 speed=1.0 cpuMs=19546 pssKiB=81776 buffered=35160
+12-20 18:43:19.613  9267  9267 I TempoBench: bursty seekAudio=11518 seekToProgress=9188 offset=4803136 pos=600856
+12-20 18:44:00.948  9267  9267 I TempoBench: outage ready=10151 audio=11729 firstRequest=1829 stalls=0 total=0 afterRestore=-1 bytes=190000 requests=1 position=6048 speed=1.0 cpuMs=18397 pssKiB=87326 buffered=23719
+12-20 18:44:09.255  9267  9267 I TempoBench: outage seekAudio=7906 seekToProgress=7914 offset=4803136 pos=600800
+12-20 18:44:44.966  9267  9267 I TempoBench: steady2 ready=10276 audio=12544 firstRequest=1578 stalls=0 total=0 afterRestore=-1 bytes=248000 requests=1 position=6022 speed=1.0 cpuMs=13305 pssKiB=86313 buffered=30955
+12-20 18:44:51.308  9267  9267 I TempoBench: steady2 seekAudio=6279 seekToProgress=5812 offset=4803136 pos=601065
+offline
+OK (1 test)
+12-20 18:14:41.819  4027  4027 I TempoProof: offset=0 first=0 initial=1 stalls=0 service=0 end=15064 requests=1
+12-20 18:15:38.546  4027  4027 I TempoProof: offset=6500 first=7380 initial=1 stalls=0 service=0 end=15067 requests=1
+retry
+OK (1 test)
+12-20 18:25:08.961  5960  6048 I TempoProof: screen off stopped=15008 resumed=17124 recoveryToProgress=11958 requests=4 offset=121000
+repair
+OK (1 test)
+12-20 18:35:38.361  7978  8044 I TempoProof: pause held after restore at 14930 requests=4
+OK (1 test)
+12-20 18:39:47.457  8514  8590 I TempoProof: sleep held after restore at 15008 requests=8
+    versionName=1.5.39
+    versionName=1.5.42
+ui
+OK (1 test)
+regression
+OK (1 test)
+OK (1 test)
+signed
+OK (1 test)
+    versionName=1.5.39
+    versionName=1.5.39
+    versionName=1.5.39
+retained cleanbefore.db
+    versionName=1.5.42
+retained after.db
+signed upgrade OK
+app.tempo.podcasts.AirPodsOnPlayTest 1 tests 0 failures 0 errors
+app.tempo.podcasts.AutoDownloadBudgetTest 3 tests 0 failures 0 errors
+app.tempo.podcasts.CellularTraceTest 1 tests 0 failures 0 errors
+app.tempo.podcasts.ContinuingHttpDataSourceTest 9 tests 0 failures 0 errors
+app.tempo.podcasts.HeadsetControlsTest 6 tests 0 failures 0 errors
+app.tempo.podcasts.LiveRefreshTest 1 tests 0 failures 0 errors
+app.tempo.podcasts.LocalEpisodesTest 8 tests 0 failures 0 errors
+app.tempo.podcasts.LocalEpisodesUiTest 2 tests 0 failures 0 errors
+app.tempo.podcasts.MobilePreloadTest 3 tests 0 failures 0 errors
+app.tempo.podcasts.PausedCompletionTest 2 tests 0 failures 0 errors
+app.tempo.podcasts.PlaybackRecoveryTest 10 tests 0 failures 0 errors
+app.tempo.podcasts.PlaybackRegressionTest 5 tests 0 failures 0 errors
+app.tempo.podcasts.PlaybackShutdownTest 1 tests 0 failures 0 errors
+app.tempo.podcasts.PlaylistQueueUiTest 1 tests 0 failures 0 errors
+app.tempo.podcasts.PlaylistTest 5 tests 0 failures 0 errors
+app.tempo.podcasts.PodcastLoadControlTest 5 tests 0 failures 0 errors
+app.tempo.podcasts.PriorityNetworkTest 4 tests 0 failures 0 errors
+app.tempo.podcasts.RetentionUpgradeTest 1 tests 0 failures 0 errors
+app.tempo.podcasts.UiLayoutTest 2 tests 0 failures 0 errors
