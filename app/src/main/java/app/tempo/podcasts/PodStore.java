@@ -386,20 +386,26 @@ public final class PodStore extends SQLiteOpenHelper {
   }
 
   public void offlineStatus(String id, boolean complete) {
+    offlineStatus(getWritableDatabase(), id, complete);
+  }
+
+  private static void offlineStatus(SQLiteDatabase db, String id, boolean complete) {
     ContentValues v = new ContentValues();
     v.put("id", id);
     v.put("complete", complete);
-    getWritableDatabase()
-        .insertWithOnConflict("offline_status", null, v, SQLiteDatabase.CONFLICT_REPLACE);
+    db.insertWithOnConflict("offline_status", null, v, SQLiteDatabase.CONFLICT_REPLACE);
   }
 
+  // Runs beside feed refreshes and progress saves at launch. getWritableDatabase locks this
+  // object, and other writers hold that lock while they wait for the connection. Calling it (or
+  // any synchronized method) inside this transaction deadlocks the library, then the UI thread.
   public void replaceOfflineStatus(Map<String, Boolean> states) {
     SQLiteDatabase db = getWritableDatabase();
     db.beginTransaction();
     try {
       db.delete("offline_status", "id NOT LIKE ?", new String[] {"local-%"});
       for (Map.Entry<String, Boolean> e : states.entrySet())
-        offlineStatus(e.getKey(), e.getValue());
+        offlineStatus(db, e.getKey(), e.getValue());
       db.setTransactionSuccessful();
     } finally {
       db.endTransaction();
