@@ -9,13 +9,13 @@ android {
         applicationId 'app.tempo.podcasts'
         minSdk 26
         targetSdk 35
-        versionCode 75
-        versionName '1.5.43'
+        versionCode 76
+        versionName '1.5.44'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
         resourceConfigurations += ['en']
     }
     signingConfigs { release { if (signingFile.exists()) { storeFile rootProject.file('signing/tempo.p12'); storePassword signingProps['storePassword']; keyAlias 'tempo'; keyPassword signingProps['storePassword'] } } }
-    buildTypes { release { signingConfig signingConfigs.release; minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro' } }
+    buildTypes { release { if (signingFile.exists()) signingConfig signingConfigs.release; minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro' } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     testOptions { unitTests.includeAndroidResources = true; unitTests.all { maxHeapSize = '384m'; forkEvery = 1; jvmArgs '-XX:ActiveProcessorCount=2'; ['http.proxyHost','http.proxyPort','https.proxyHost','https.proxyPort','http.nonProxyHosts','https.nonProxyHosts'].each { prop -> if (System.getProperty(prop)) systemProperty prop, System.getProperty(prop) }; systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2' } }
     lint { abortOnError true; disable 'ObsoleteSdkInt', 'GradleDependency', 'NewerVersionAvailable' }

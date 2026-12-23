@@ -1,6 +1,6 @@
 # Tempo Android
 
-**This branch is unreleased work.** It contains the 1.5.43 (75) recovery hotfix source plus a startup-freeze repair. No APK has been built from it with the Tempo release key. See the [startup repair](hotfix/startup-freeze.md) and [recovery hotfix](hotfix/README.md) notes.
+**This branch is unreleased work.** It is Tempo 1.5.44 (76), the 1.5.43 recovery hotfix plus a startup-freeze repair. No APK has been signed from it. See the [release steps](hotfix/RELEASE-1.5.44.md), [startup repair](hotfix/startup-freeze.md) and [recovery hotfix](hotfix/README.md) notes.
 
 The published APK is still [signed Tempo 1.5.42](https://raw.githubusercontent.com/MuttyRab/tempo-downloads/main/Tempo-1.5.42.apk), without either repair. Its SHA-256 is `6d5ba6f0ee2d2d1e389c0a3b42b21191f7406536f2ade09c543c06d6da39a211`. Install updates over your existing signed Tempo installation. Do not uninstall first.
 

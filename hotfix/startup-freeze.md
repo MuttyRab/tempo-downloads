@@ -1,6 +1,6 @@
 # Startup freeze repair
 
-Unreleased. Based on the supplied 1.5.43 (75) source. The version number is unchanged and must be raised before a release.
+Unreleased. Ships as 1.5.44 (76), based on the supplied 1.5.43 (75) source. The device checks below ran before the version change. The app code is the same.
 
 ## Cause
 
@@ -46,8 +46,4 @@ The aosp_atd image disables drawing. Run `adb shell setprop debug.hwui.drawing_e
 
 Not tested: the physical Qin F21 Pro or DumberOS, a running Android 11 system (the API 30 emulator kept crashing without KVM, so Android 11 is covered by host tests only), a release-signed build, and an in-place upgrade.
 
-## Before a release
-
-1. Raise `versionCode` above 75.
-2. Build with the original key in `signing/`. The certificate SHA-256 must be `8063ea3ff4c899d381e1017551a521843d7d56ee08c8b73dca3e8b6eb8e6ddae`. An APK signed with any other key cannot update an existing installation, and uninstalling to get around that deletes local data.
-3. Repeat the signed upgrade and data preservation check from 1.5.42 and 1.5.43.
+See [release steps](RELEASE-1.5.44.md) for signing and the remaining checks.
