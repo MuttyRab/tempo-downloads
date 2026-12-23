@@ -32,6 +32,9 @@ public class PlaybackService extends MediaSessionService {
   private MediaSession session;
   private PodcastLoadControl loadControl;
   private boolean reservingBandwidth;
+  private final StreamWatch.Progress streamProgress = new StreamWatch.Progress();
+  private boolean progressiveStream;
+  private boolean routeChanged;
   private boolean localSourceActive, explicitSeek;
   Player.Listener playbackEvents;
   private PodStore store;
@@ -245,6 +248,7 @@ public class PlaybackService extends MediaSessionService {
               @Override
               public void onPlaybackStateChanged(int state) {
                 if (destroying) return;
+                streamProgress.reset();
                 if (state == Player.STATE_READY) {
                   updateBandwidthPriority();
                   preparing = false;
@@ -367,6 +371,7 @@ public class PlaybackService extends MediaSessionService {
       explicitSeek = true;
       loadControl.beginSeek();
     }
+    streamProgress.reset();
     player.seekTo(positionMs);
     if (player.getPlaybackState() != Player.STATE_BUFFERING) {
       explicitSeek = false;
@@ -465,6 +470,8 @@ public class PlaybackService extends MediaSessionService {
       }
     }
     if (!value) {
+      streamProgress.reset();
+      routeChanged = false;
       loadControl.setRecoveryAttempt(0);
       reservingBandwidth = false;
       clearHeadsetPresses();
@@ -527,6 +534,8 @@ public class PlaybackService extends MediaSessionService {
             if (destroying) return;
             if (validated && !changed.equals(validatedDefault)) {
               validatedDefault = changed;
+              if (wanted && player != null && player.getPlaybackState() == Player.STATE_BUFFERING)
+                routeChanged = true;
               retryOnValidatedConnection();
             } else if (!validated && changed.equals(validatedDefault)) validatedDefault = null;
           });
@@ -537,6 +546,8 @@ public class PlaybackService extends MediaSessionService {
           main.post(
               () -> {
                 if (lost.equals(validatedDefault)) validatedDefault = null;
+                // A later physical handoff gets its own expedited retry.
+                recoveryExpedited = false;
                 if (!destroying && wanted)
                   PlaybackJournal.record(store.prefs, "Network lost; using buffered audio");
               });
@@ -605,7 +616,7 @@ public class PlaybackService extends MediaSessionService {
       };
 
   private void beginRecoveryWake() {
-    if (recoveryWakeUntil == 0)
+    if (recoveryWakeUntil == 0 || !recoveryWake.isHeld())
       acquireRecoveryWake(120_000L); // Bound the wake window while the connection is unavailable.
   }
 
@@ -650,6 +661,7 @@ public class PlaybackService extends MediaSessionService {
             lastSave = now;
           }
           stopAtSleepDeadline(now);
+          watchStream(now);
           if (skipEndSeconds > 0 && player.isPlaying()) {
             long durationMs = player.getDuration();
             long skipEndMs = skipEndSeconds * 1000L;
@@ -672,6 +684,48 @@ public class PlaybackService extends MediaSessionService {
           main.postDelayed(this, player.isPlaying() || sleepAt > 0 ? 1000 : 3000);
         }
       };
+
+  // A stalled TCP body need not produce a player error. Run in the service,
+  // independently of UI callbacks, and never infer play intent from buffering.
+  private void watchStream(long now) {
+    if (!wanted || !progressiveStream || player == null || !player.getPlayWhenReady()
+        || player.getPlaybackSuppressionReason() != Player.PLAYBACK_SUPPRESSION_REASON_NONE
+        || player.getCurrentMediaItem() == null
+        || !current.equals(player.getCurrentMediaItem().mediaId)) {
+      streamProgress.reset();
+      return;
+    }
+    if (player.getPlayerError() != null) {
+      if (retryAt == 0 && !permanentFailure(player.getPlayerError())) scheduleRecovery();
+      return;
+    }
+    if (player.getPlaybackState() != Player.STATE_BUFFERING) {
+      streamProgress.reset();
+      routeChanged = false;
+      return;
+    }
+    long age = streamProgress.waiting(now, player.getCurrentPosition(), player.getBufferedPosition());
+    long threshold = routeChanged ? 6000 : 15000;
+    if (age < threshold) return;
+    routeChanged = false;
+    if (engine.watch.interruptIfStarved(now, threshold)) {
+      // Let the loader continue from the next byte. Do not stop the player,
+      // override a pause, discard audio, or issue a second parallel request.
+      streamProgress.reset();
+      PlaybackJournal.record(store.prefs, "Stalled audio connection interrupted for range retry");
+    } else if (age >= 60000 && !player.isLoading() && !engine.watch.inFlight()
+        && (player.getCurrentPosition() == 0 || player.isCurrentMediaItemSeekable())
+        && connectivity.getActiveNetwork() != null) {
+      // No pending loader or socket can deliver the next sample. Stop keeps
+      // the timeline and position. prepare retains the current playWhenReady.
+      streamProgress.reset();
+      preparing = true;
+      player.stop();
+      if (wanted && player.getPlayWhenReady() && !stopAtSleepDeadline(SystemClock.elapsedRealtime()))
+        player.prepare();
+      PlaybackJournal.record(store.prefs, "Reprepared stalled stream at the saved playhead");
+    }
+  }
 
   private void updateBandwidthPriority() {
     reservingBandwidth = needsAudioData();
@@ -783,6 +837,9 @@ public class PlaybackService extends MediaSessionService {
 
   private void setPlaybackItem(Episode episode, long position) {
     explicitSeek = false;
+    streamProgress.reset();
+    routeChanged = false;
+    progressiveStream = false;
     localSourceActive = LocalEpisodes.isLocal(episode);
     if (localSourceActive) {
       loadControl.setStreaming(false);
@@ -805,6 +862,7 @@ public class PlaybackService extends MediaSessionService {
       player.setMediaSource(cached.createMediaSource(engine.item(episode, download)), position);
       return;
     }
+    progressiveStream = !AudioEngine.adaptive(episode);
     loadControl.setStreaming(download == null || download.state != Download.STATE_COMPLETED);
     player.setMediaItem(engine.item(episode, download), position);
   }

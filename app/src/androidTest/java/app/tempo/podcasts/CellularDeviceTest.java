@@ -34,7 +34,7 @@ public class CellularDeviceTest {
     final ServerSocket server;
     final String profile;
     final byte[] data;
-    volatile long start,bytes,requests,lastRange; volatile boolean weak,block,released;
+    volatile long start,bytes,requests,lastRange; volatile long restored,firstWrite; volatile boolean weak,block,released;
     Link(String name,byte[] fixture) throws IOException {
       profile=name; data=fixture;
       server=new ServerSocket(0,5,InetAddress.getByName("127.0.0.1"));
@@ -49,6 +49,7 @@ public class CellularDeviceTest {
           if(line.toLowerCase(java.util.Locale.US).startsWith("range: bytes="))
             from=Integer.parseInt(line.substring(13).split("-")[0]);
         requests++;lastRange=from;
+        if(profile.equals("background")||profile.equals("wedged")) android.util.Log.i("TempoProof","range="+from+" time="+now()+" count="+requests);
         OutputStream out=socket.getOutputStream();
         String status=from==0?"200 OK":"206 Partial Content\r\nContent-Range: bytes "+from+"-"+(data.length-1)+"/"+data.length;
         out.write(("HTTP/1.1 "+status+"\r\nAccept-Ranges: bytes\r\nContent-Type: audio/mpeg\r\nETag: \"fixture\"\r\nConnection: close\r\nContent-Length: "+(data.length-from)+"\r\n\r\n").getBytes(StandardCharsets.US_ASCII));
@@ -57,6 +58,9 @@ public class CellularDeviceTest {
           long delay=start+(tick+1)*200-now();
           if(delay>0) Thread.sleep(delay);
           int n=switch(profile) {
+            // TCP stays open, so a normal read timeout never fires. The publisher
+            // accepts a fresh connection, but the first reconnect also wedges.
+            case "wedged" -> requests<=2 && from>=112000 ? (tick%10==0?1:0) : 2600;
             case "background" -> block || (!weak && bytes>=112000 && !released) ? 0 : weak ? 600 : 2600;
             case "bursty" -> tick%40<16?4400:0;
             case "outage" -> tick>=40&&tick<90?0:2000;
@@ -65,6 +69,7 @@ public class CellularDeviceTest {
           if(n==0) continue;
           n=Math.min(n,data.length-from);
           out.write(data,from,n); out.flush(); bytes+=n; from+=n;
+          if(restored>0 && firstWrite==0){firstWrite=now();android.util.Log.i("TempoProof","first server write after restore="+(firstWrite-restored)+" offset="+(from-n));}
         }
       }catch(InterruptedException stop){return;}catch(IOException closed){}
     }

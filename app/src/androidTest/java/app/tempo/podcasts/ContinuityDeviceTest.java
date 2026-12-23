@@ -81,9 +81,15 @@ public class ContinuityDeviceTest {
   @Test public void pauseDuringOutage() throws Exception { screenOff("pause"); }
   @Test public void timerDuringOutage() throws Exception { screenOff("sleep"); }
 
+  @Test public void staleSocket() throws Exception { screenOff("wedged"); }
+  @Test public void networkReturn() throws Exception { screenOff("radio"); }
+
   private void screenOff(String intent) throws Exception {
+    boolean radio=intent.equals("radio"), wedged=intent.equals("wedged");
+    var cm=app.getSystemService(android.net.ConnectivityManager.class);
+    if(radio)await("Android network initially available",150,()->cm.getActiveNetwork()!=null);
     try(var activity=ActivityScenario.launch(MainActivity.class);
-        var link=new CellularDeviceTest.Link("background",fixture.tone)){
+        var link=new CellularDeviceTest.Link(wedged?"wedged":"background",fixture.tone)){
       Models.Feed f=new Models.Feed();
       f.show.url="http://127.0.0.1:"+link.server.getLocalPort()+"/rss";
       f.show.title="Lab";
@@ -98,18 +104,44 @@ public class ContinuityDeviceTest {
         main(()->{var s=PlaybackService.active;if(s!=null&&s.player.isPlaying())pos.set(s.player.getCurrentPosition());});
         return pos.get()>800;
       });
+      main(()->PlaybackService.active.player.addListener(new Player.Listener(){
+        public void onPlaybackStateChanged(int state){
+          var p=PlaybackService.active.player;
+          android.util.Log.i("TempoProof","state="+state+" pos="+p.getCurrentPosition()+" buffered="+p.getBufferedPosition()+" at="+CellularDeviceTest.now());
+        }
+        public void onIsPlayingChanged(boolean x){
+          android.util.Log.i("TempoProof","playing="+x+" at="+CellularDeviceTest.now());
+        }
+      }));
       activity.moveToState(androidx.lifecycle.Lifecycle.State.CREATED);
       BackgroundDeviceTest.shell("input keyevent KEYCODE_SLEEP");
       var power=app.getSystemService(android.os.PowerManager.class);
       link.weak=true;Thread.sleep(3000);link.block=true;link.released=true;
       assertFalse(power.isInteractive());
+      android.util.Log.i("TempoProof",intent+" screenOff network="+cm.getActiveNetwork());
+      if(radio){
+        BackgroundDeviceTest.shell("svc wifi disable");
+        BackgroundDeviceTest.shell("svc data disable");
+        await("Android network lost",70,()->cm.getActiveNetwork()==null);
+        android.util.Log.i("TempoProof","no default network at "+CellularDeviceTest.now());
+      }
       pos.set(-1);
       await("stall",180,()->{
         main(()->{var s=PlaybackService.active;if(s.wantsPlayback()&&!s.player.isPlaying()&&(s.bufferEvents()>0||s.player.getPlayerError()!=null))pos.set(s.player.getCurrentPosition());});
         return pos.get()>=0;
       });
       long stopped=pos.get(),time=CellularDeviceTest.now();
-      if(!intent.equals("recover")){
+      if(radio){
+        Thread.sleep(145000);
+        assertFalse(power.isInteractive());
+        assertNull(cm.getActiveNetwork());
+        BackgroundDeviceTest.shell("svc data enable");
+        BackgroundDeviceTest.shell("svc wifi enable");
+        await("Android network restored",120,()->cm.getActiveNetwork()!=null);
+        time=CellularDeviceTest.now();
+        android.util.Log.i("TempoProof","default network back="+cm.getActiveNetwork()+" at "+time);
+      }
+      if(intent.equals("pause")||intent.equals("sleep")){
         main(()->{
           var s=PlaybackService.active;
           if(intent.equals("pause"))s.onGetSession(null).getPlayer().pause();
@@ -130,8 +162,10 @@ public class ContinuityDeviceTest {
         android.util.Log.i("TempoProof",intent+" held after restore at "+stopped+" requests="+link.requests);
         return;
       }
+      link.restored=time;
+      android.util.Log.i("TempoProof","restore="+time+" requests="+link.requests+" bytes="+link.bytes);
       link.weak=false;link.block=false;
-      await("automatic recovery",180,()->{
+      await("automatic recovery",wedged?85:180,()->{
         main(()->{var s=PlaybackService.active;if(s.player.isPlaying()){
           assertTrue(s.player.getCurrentPosition()>=stopped-200);
           pos.set(s.player.getCurrentPosition());
@@ -140,8 +174,24 @@ public class ContinuityDeviceTest {
       });
       assertFalse(power.isInteractive());
       android.util.Log.i("TempoProof","screen off stopped="+stopped+" resumed="+pos.get()+" recoveryToProgress="+(CellularDeviceTest.now()-time)+" requests="+link.requests+" offset="+link.lastRange);
+      if(wedged||radio){
+        if(wedged)assertTrue(link.requests>=3);
+        main(()->{
+          var s=PlaybackService.active;
+          assertEquals(e.id,s.currentId());
+          assertTrue(s.player.getBufferedPosition()<59000);
+          s.seekTo(60000);
+        });
+        await("seek after recovery",100,()->{
+          main(()->{var s=PlaybackService.active;if(s.player.isPlaying())pos.set(s.player.getCurrentPosition());});
+          return pos.get()>60700;
+        });
+        android.util.Log.i("TempoProof","after recovery seek pos="+pos.get()+" offset="+link.lastRange+" requests="+link.requests);
+        assertTrue(link.lastRange>450000);
+      }
       main(()->PlaybackService.active.toggle());
     }finally{
+      if(radio){BackgroundDeviceTest.shell("svc data enable");BackgroundDeviceTest.shell("svc wifi enable");}
       BackgroundDeviceTest.shell("input keyevent KEYCODE_WAKEUP");
       BackgroundDeviceTest.shell("wm dismiss-keyguard");
     }

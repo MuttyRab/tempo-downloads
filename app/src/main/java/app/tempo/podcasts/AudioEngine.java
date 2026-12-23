@@ -127,6 +127,8 @@ public final class AudioEngine {
     return () -> new ContinuingHttpDataSource(factory.createDataSource());
   }
 
+  final StreamWatch watch = new StreamWatch();
+
   private DataSource.Factory network(boolean activePlayback) {
     okhttp3.OkHttpClient.Builder client = Repository.HTTP.newBuilder()
         .readTimeout(12, TimeUnit.SECONDS)
@@ -138,8 +140,10 @@ public final class AudioEngine {
         return chain.proceed(chain.request());
       });
     }
+    if (activePlayback) client.eventListener(watch);
     OkHttpDataSource.Factory http = new OkHttpDataSource.Factory(client.build())
         .setUserAgent("Tempo/1.0");
+    if (activePlayback) http.setTransferListener(watch);
     return () -> new ContinuingHttpDataSource(http.createDataSource(), activePlayback);
   }
 

@@ -1,0 +1,162 @@
+ui
+Active default network: 101
+OK (1 test)
+radio
+Active default network: 100
+Active default network: 100
+OK (1 test)
+12-21 09:34:26.291  4355  4509 I TempoProof: range=0 time=1141400 count=1
+12-21 09:35:05.174  4355  4509 I TempoProof: range=114400 time=1180284 count=2
+12-21 09:35:07.537  4355  4424 I TempoProof: radio screenOff network=100
+12-21 09:35:16.045  4355  4424 I TempoProof: no default network at 1191155
+12-21 09:35:48.869  4355  4355 I TempoProof: state=2 pos=14799 buffered=14863 at=1223979
+12-21 09:35:48.918  4355  4355 I TempoProof: playing=false at=1224028
+12-21 09:36:53.122  4355  4355 I TempoProof: state=1 pos=14799 buffered=14799 at=1288232
+12-21 09:36:54.947  4355  4355 I TempoProof: state=2 pos=14799 buffered=14799 at=1290008
+12-21 09:38:13.447  4355  4355 I TempoProof: state=1 pos=14799 buffered=14799 at=1368557
+12-21 09:38:17.427  4355  4355 I TempoProof: state=2 pos=14799 buffered=14799 at=1372537
+12-21 09:38:27.335  4355  4424 I TempoProof: default network back=101 at 1382443
+12-21 09:38:27.341  4355  4424 I TempoProof: restore=1382443 requests=2 bytes=119800
+12-21 09:38:27.555  4355  4509 I TempoProof: first server write after restore=222 offset=119200
+12-21 09:38:28.418  4355  4509 I TempoProof: range=119200 time=1383528 count=3
+12-21 09:38:28.852  4355  4509 I TempoProof: range=119200 time=1383942 count=4
+12-21 09:38:29.555  4355  4509 I TempoProof: range=119200 time=1384664 count=5
+12-21 09:38:30.219  4355  4509 I TempoProof: range=119200 time=1385328 count=6
+12-21 09:38:30.742  4355  4509 I TempoProof: range=119200 time=1385852 count=7
+12-21 09:38:31.155  4355  4509 I TempoProof: range=119200 time=1386265 count=8
+12-21 09:38:32.028  4355  4509 I TempoProof: range=119200 time=1387138 count=9
+12-21 09:38:45.726  4355  4355 I TempoProof: state=3 pos=15478 buffered=36623 at=1400836
+12-21 09:38:45.763  4355  4355 I TempoProof: playing=true at=1400873
+12-21 09:38:46.281  4355  4424 I TempoProof: screen off stopped=14799 resumed=15635 recoveryToProgress=18948 requests=9 offset=119200
+12-21 09:38:49.593  4355  4355 I TempoProof: state=2 pos=60000 buffered=60000 at=1404703
+12-21 09:38:49.901  4355  4355 I TempoProof: playing=false at=1405011
+12-21 09:38:50.517  4355  4509 I TempoProof: range=479856 time=1405627 count=10
+12-21 09:38:53.127  4355  4355 I TempoProof: state=3 pos=60003 buffered=63190 at=1408237
+12-21 09:38:53.134  4355  4355 I TempoProof: playing=true at=1408244
+12-21 09:38:55.664  4355  4424 I TempoProof: after recovery seek pos=60905 offset=479856 requests=10
+12-21 09:38:56.633  4355  4355 I TempoProof: playing=false at=1411743
+offline
+Active default network: 101
+OK (1 test)
+12-21 09:45:07.871  5998  5998 I TempoProof: offset=0 first=0 initial=1 stalls=0 service=0 end=15099 requests=1
+12-21 09:45:59.199  5998  5998 I TempoProof: offset=6500 first=8007 initial=1 stalls=0 service=0 end=15062 requests=1
+safety
+Active default network: none
+OK (1 test)
+12-21 09:26:09.437  2298  2807 I TempoProof: range=0 time=644547 count=1
+12-21 09:27:05.154  2298  2807 I TempoProof: range=114400 time=700264 count=2
+12-21 09:27:07.778  2298  2610 I TempoProof: pause screenOff network=null
+12-21 09:27:32.131  2298  2298 I TempoProof: state=2 pos=15139 buffered=15151 at=727242
+12-21 09:27:32.253  2298  2298 I TempoProof: playing=false at=727342
+12-21 09:27:35.268  2298  2807 I TempoProof: range=121600 time=730378 count=3
+12-21 09:27:35.707  2298  2807 I TempoProof: range=121600 time=730817 count=4
+12-21 09:27:37.893  2298  2298 I TempoProof: state=3 pos=15139 buffered=18155 at=733003
+12-21 09:27:56.672  2298  2610 I TempoProof: pause held after restore at 15139 requests=4
+OK (1 test)
+12-21 09:29:54.211  3412  3608 I TempoProof: range=0 time=869321 count=1
+12-21 09:30:30.281  3412  3608 I TempoProof: range=114400 time=905391 count=2
+12-21 09:30:32.055  3412  3545 I TempoProof: sleep screenOff network=null
+12-21 09:31:02.291  3412  3412 I TempoProof: state=2 pos=14747 buffered=14785 at=937401
+12-21 09:31:02.456  3412  3412 I TempoProof: playing=false at=937566
+12-21 09:32:06.110  3412  3608 I TempoProof: range=118600 time=1001220 count=3
+12-21 09:32:06.323  3412  3608 I TempoProof: range=118600 time=1001433 count=4
+12-21 09:32:06.598  3412  3608 I TempoProof: range=118600 time=1001708 count=5
+12-21 09:32:06.970  3412  3608 I TempoProof: range=118600 time=1002080 count=6
+12-21 09:32:07.598  3412  3608 I TempoProof: range=118600 time=1002708 count=7
+12-21 09:32:07.922  3412  3608 I TempoProof: range=118600 time=1003032 count=8
+12-21 09:32:10.383  3412  3412 I TempoProof: state=3 pos=14747 buffered=17737 at=1005493
+12-21 09:32:29.847  3412  3545 I TempoProof: sleep held after restore at 14747 requests=8
+signed
+Active default network: 101
+    versionName=1.5.42
+      firstInstallTime=2026-12-21 09:46:48
+release42 mini tap 3057.588841688
+request 1 start 0 if-range None 3060.824364105
+      state=PlaybackState {state=PLAYING(3), position=7004, buffered position=13975, speed=1.25, updated=2068775, actions=7340027, custom actions=[], active item id=0, error=null}
+release42 6.8 PLAYING 7004 requests 1
+      state=PlaybackState {state=PLAYING(3), position=9507, buffered position=13975, speed=1.25, updated=2074961, actions=7340027, custom actions=[], active item id=0, error=null}
+release42 13.7 PLAYING 9507 requests 1
+      state=PlaybackState {state=PLAYING(3), position=12522, buffered position=13975, speed=1.25, updated=2081020, actions=7340027, custom actions=[], active item id=0, error=null}
+release42 20.2 PLAYING 12522 requests 1
+      state=PlaybackState {state=BUFFERING(6), position=13875, buffered position=13975, speed=0.0, updated=2090902, actions=7340027, custom actions=[], active item id=0, error=null}
+release42 27.7 BUFFERING 13875 requests 1
+      state=PlaybackState {state=BUFFERING(6), position=13875, buffered position=13975, speed=0.0, updated=2097092, actions=7340027, custom actions=[], active item id=0, error=null}
+release42 34.9 BUFFERING 13875 requests 1
+      state=PlaybackState {state=BUFFERING(6), position=13875, buffered position=13975, speed=0.0, updated=2103183, actions=7340027, custom actions=[], active item id=0, error=null}
+release42 41.6 BUFFERING 13875 requests 1
+      state=PlaybackState {state=BUFFERING(6), position=13875, buffered position=13975, speed=0.0, updated=2109316, actions=7340027, custom actions=[], active item id=0, error=null}
+release42 48.8 BUFFERING 13875 requests 1
+      state=PlaybackState {state=BUFFERING(6), position=13875, buffered position=13975, speed=0.0, updated=2118465, actions=7340027, custom actions=[], active item id=0, error=null}
+release42 56.0 BUFFERING 13875 requests 1
+      state=PlaybackState {state=BUFFERING(6), position=13875, buffered position=13975, speed=0.0, updated=2124820, actions=7340027, custom actions=[], active item id=0, error=null}
+release42 63.0 BUFFERING 13875 requests 1
+      state=PlaybackState {state=BUFFERING(6), position=13875, buffered position=13975, speed=0.0, updated=2131233, actions=7340027, custom actions=[], active item id=0, error=null}
+release42 69.9 BUFFERING 13875 requests 1
+      state=PlaybackState {state=BUFFERING(6), position=13875, buffered position=13975, speed=0.0, updated=2140496, actions=7340027, custom actions=[], active item id=0, error=null}
+release42 77.0 BUFFERING 13875 requests 1
+      state=PlaybackState {state=BUFFERING(6), position=13875, buffered position=13975, speed=0.0, updated=2146540, actions=7340027, custom actions=[], active item id=0, error=null}
+release42 83.8 BUFFERING 13875 requests 1
+release42 advanced False stalled (3112.593540694, 13875) requests 1
+  mWakefulness=Asleep
+      state=PlaybackState {state=PAUSED(2), position=13875, buffered position=13975, speed=0.0, updated=2160400, actions=7340029, custom actions=[], active item id=0, error=null}
+saved remote 13875
+download index [(3, 120372), (3, 120372)]
+retained before.db
+    versionName=1.5.43
+      firstInstallTime=2026-12-21 09:46:48
+saved remote 13875
+download index [(3, 120372), (3, 120372)]
+retained after.db
+signed upgrade OK
+release43 mini tap 3334.99937691
+request 1 start 112062 if-range None 3340.97325938
+      state=PlaybackState {state=PLAYING(3), position=21900, buffered position=27977, speed=1.25, updated=2346349, actions=7340027, custom actions=[], active item id=0, error=null}
+release43 6.8 PLAYING 21900 requests 1
+      state=PlaybackState {state=PLAYING(3), position=24257, buffered position=27977, speed=1.25, updated=2352404, actions=7340027, custom actions=[], active item id=0, error=null}
+release43 13.5 PLAYING 24257 requests 1
+      state=PlaybackState {state=BUFFERING(6), position=27882, buffered position=27977, speed=0.0, updated=2358824, actions=7340027, custom actions=[], active item id=0, error=null}
+release43 20.3 BUFFERING 27882 requests 1
+      state=PlaybackState {state=BUFFERING(6), position=27882, buffered position=27977, speed=0.0, updated=2364983, actions=7340027, custom actions=[], active item id=0, error=null}
+release43 27.0 BUFFERING 27882 requests 1
+request 2 start 224089 if-range "fixture" 3396.176204755
+      state=PlaybackState {state=BUFFERING(6), position=27882, buffered position=27977, speed=0.0, updated=2374189, actions=7340027, custom actions=[], active item id=0, error=null}
+release43 34.2 BUFFERING 27882 requests 2
+      state=PlaybackState {state=BUFFERING(6), position=27882, buffered position=27977, speed=0.0, updated=2380464, actions=7340027, custom actions=[], active item id=0, error=null}
+release43 41.0 BUFFERING 27882 requests 2
+      state=PlaybackState {state=BUFFERING(6), position=27882, buffered position=27977, speed=0.0, updated=2386568, actions=7340027, custom actions=[], active item id=0, error=null}
+release43 47.9 BUFFERING 27882 requests 2
+request 3 start 224097 if-range None 3414.937143468
+      state=PlaybackState {state=BUFFERING(6), position=27882, buffered position=27977, speed=0.0, updated=2392641, actions=7340027, custom actions=[], active item id=0, error=null}
+release43 55.1 BUFFERING 27882 requests 3
+      state=PlaybackState {state=PLAYING(3), position=29028, buffered position=65985, speed=1.25, updated=2399281, actions=7340027, custom actions=[], active item id=0, error=null}
+release43 62.1 PLAYING 29028 requests 3
+release43 advanced True stalled (3382.56015676, 27882) requests 3
+  mWakefulness=Asleep
+      state=PlaybackState {state=PAUSED(2), position=34776, buffered position=75049, speed=0.0, updated=2413704, actions=7340029, custom actions=[], active item id=0, error=null}
+app.tempo.podcasts.AirPodsOnPlayTest 1 tests 0 failures 0 errors
+app.tempo.podcasts.AutoDownloadBudgetTest 3 tests 0 failures 0 errors
+app.tempo.podcasts.CellularTraceTest 1 tests 0 failures 0 errors
+stable start=2400 stalls=0 total=0 afterRestore=-1 bytes=600000
+bursty start=1200 stalls=0 total=0 afterRestore=-1 bytes=563200
+outage start=2400 stalls=1 total=9600 afterRestore=4000 bytes=600000
+uneven start=1200 stalls=1 total=13600 afterRestore=-1 bytes=600000
+below start=9600 stalls=1 total=9420 afterRestore=-1 bytes=538560
+earlyGap start=2400 stalls=1 total=4850 afterRestore=-1 bytes=600000
+
+app.tempo.podcasts.ContinuingHttpDataSourceTest 9 tests 0 failures 0 errors
+app.tempo.podcasts.HeadsetControlsTest 6 tests 0 failures 0 errors
+app.tempo.podcasts.LiveRefreshTest 1 tests 0 failures 0 errors
+app.tempo.podcasts.LocalEpisodesTest 8 tests 0 failures 0 errors
+app.tempo.podcasts.LocalEpisodesUiTest 2 tests 0 failures 0 errors
+app.tempo.podcasts.MobilePreloadTest 3 tests 0 failures 0 errors
+app.tempo.podcasts.PausedCompletionTest 2 tests 0 failures 0 errors
+app.tempo.podcasts.PlaybackRecoveryTest 10 tests 0 failures 0 errors
+app.tempo.podcasts.PlaybackRegressionTest 5 tests 0 failures 0 errors
+app.tempo.podcasts.PlaybackShutdownTest 1 tests 0 failures 0 errors
+app.tempo.podcasts.PlaylistQueueUiTest 1 tests 0 failures 0 errors
+app.tempo.podcasts.PlaylistTest 5 tests 0 failures 0 errors
+app.tempo.podcasts.PodcastLoadControlTest 5 tests 0 failures 0 errors
+app.tempo.podcasts.PriorityNetworkTest 4 tests 0 failures 0 errors
+app.tempo.podcasts.RetentionUpgradeTest 1 tests 0 failures 0 errors
+app.tempo.podcasts.StreamWatchTest 2 tests 0 failures 0 errors
+app.tempo.podcasts.UiLayoutTest 2 tests 0 failures 0 errors
